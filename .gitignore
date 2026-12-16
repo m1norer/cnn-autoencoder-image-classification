@@ -1,0 +1,15 @@
+# Середовище
+venv/
+.venv/
+.idea/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Дані та великі файли
+data/
+*.pth
+
+# Системні
+.DS_Store
+Thumbs.db
