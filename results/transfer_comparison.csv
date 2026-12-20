@@ -1,0 +1,8 @@
+experiment,model,mode,backbone_lr,head_lr,epochs,val_acc,test_acc,size_mb,train_time_s,trainable_params
+resnet18_ft_b1e-4_h1e-4,resnet18,finetune,0.0001,0.0001,4,92.78,92.07,44.8,258,11179590
+mobilenet_ft_b1e-4_h1e-3,mobilenet_v2,finetune,0.0001,0.001,4,92.45,91.77,9.1,299,2231558
+resnet18_ft_b1e-5_h1e-3,resnet18,finetune,1e-05,0.001,6,92.02,92.23,44.8,389,11179590
+resnet18_ft_b1e-4_h1e-3,resnet18,finetune,0.0001,0.001,4,91.35,91.4,44.8,262,11179590
+resnet18_fe,resnet18,feature_extraction,,0.001,8,91.02,90.87,44.8,281,3078
+mobilenet_fe,mobilenet_v2,feature_extraction,,0.001,8,90.93,91.03,9.1,277,7686
+resnet18_ft_b1e-3_h1e-3,resnet18,finetune,0.001,0.001,6,89.79,89.73,44.8,392,11179590
