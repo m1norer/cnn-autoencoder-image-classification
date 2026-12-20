@@ -1,0 +1,10 @@
+{
+  "model": "CustomCNN (baseline)",
+  "epochs_run": 33,
+  "best_epoch": 26,
+  "val_acc": 0.9083135391923991,
+  "test_acc": 0.9026666666666666,
+  "params": 1206886,
+  "model_size_mb": 4.852666,
+  "train_time_sec": 2546.5006074905396
+}
