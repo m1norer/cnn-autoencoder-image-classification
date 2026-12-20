@@ -8,11 +8,11 @@ import torch
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from augmentation.advanced_aug import get_train_transform  # noqa: E402
 from models.transfer_models import build_model, make_optimizer  # noqa: E402
 from training.dataset import get_dataloaders  # noqa: E402
 from training.engine import fit  # noqa: E402
 
-RESULTS = ROOT / "results" / "transfer"
 CHECKPOINTS = ROOT / "checkpoints"
 
 
@@ -25,9 +25,14 @@ def main():
     parser.add_argument("--backbone-lr", type=float, default=1e-4)
     parser.add_argument("--head-lr", type=float, default=1e-3)
     parser.add_argument("--weight-decay", type=float, default=1e-4)
+    parser.add_argument("--dropout", type=float, default=0.3)
+    parser.add_argument("--label-smoothing", type=float, default=0.0)
+    parser.add_argument("--aug", choices=["none", "baseline", "advanced"], default="none")
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--workers", type=int, default=0)
     parser.add_argument("--name", default=None)
+    parser.add_argument("--out-dir", default="transfer",
+                        help="Підпапка в results/ для JSON з результатами")
     parser.add_argument("--save-as", default=None,
                         help="Ім'я файлу в checkpoints/, наприклад transfer_best.pth")
     args = parser.parse_args()
@@ -43,10 +48,13 @@ def main():
     print(f"Експеримент: {args.name} | пристрій: {device}")
 
     train_loader, val_loader, test_loader, classes = get_dataloaders(
-        batch_size=args.batch_size, num_workers=args.workers
+        batch_size=args.batch_size,
+        num_workers=args.workers,
+        train_transform=get_train_transform(args.aug),
     )
 
-    model = build_model(args.model, num_classes=len(classes), mode=args.mode).to(device)
+    model = build_model(args.model, num_classes=len(classes), mode=args.mode,
+                        dropout=args.dropout).to(device)
     optimizer = make_optimizer(model, args.backbone_lr, args.head_lr, args.weight_decay)
 
     ckpt_path = None
@@ -57,13 +65,15 @@ def main():
     history, metrics = fit(
         model, train_loader, val_loader, test_loader, optimizer, device,
         epochs=args.epochs, patience=args.patience,
+        label_smoothing=args.label_smoothing,
         checkpoint_path=ckpt_path, classes=classes,
     )
     metrics["params"] = sum(p.numel() for p in model.parameters())
     metrics["trainable_params"] = sum(p.numel() for p in model.parameters() if p.requires_grad)
 
-    RESULTS.mkdir(parents=True, exist_ok=True)
-    with open(RESULTS / f"{args.name}.json", "w", encoding="utf-8") as f:
+    results_dir = ROOT / "results" / args.out_dir
+    results_dir.mkdir(parents=True, exist_ok=True)
+    with open(results_dir / f"{args.name}.json", "w", encoding="utf-8") as f:
         json.dump({"config": vars(args), "metrics": metrics, "history": history},
                   f, indent=2, ensure_ascii=False)
 
