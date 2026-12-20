@@ -1,0 +1,8 @@
+members,val_acc,test_acc
+resnet18 + mobilenet_v2,93.68,94.2
+resnet18 + mobilenet_v2 + custom_cnn,93.68,93.77
+resnet18 + custom_cnn,93.3,92.83
+resnet18,93.25,93.53
+mobilenet_v2,93.21,93.23
+mobilenet_v2 + custom_cnn,92.83,93.1
+custom_cnn,90.83,90.27
