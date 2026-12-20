@@ -1,0 +1,56 @@
+[
+  {
+    "members": [
+      "resnet18",
+      "mobilenet_v2"
+    ],
+    "val_acc": 0.9368171095848083,
+    "test_acc": 0.9419999718666077
+  },
+  {
+    "members": [
+      "resnet18",
+      "mobilenet_v2",
+      "custom_cnn"
+    ],
+    "val_acc": 0.9368171095848083,
+    "test_acc": 0.937666654586792
+  },
+  {
+    "members": [
+      "resnet18",
+      "custom_cnn"
+    ],
+    "val_acc": 0.9330165982246399,
+    "test_acc": 0.9283333420753479
+  },
+  {
+    "members": [
+      "resnet18"
+    ],
+    "val_acc": 0.93254154920578,
+    "test_acc": 0.9353333115577698
+  },
+  {
+    "members": [
+      "mobilenet_v2"
+    ],
+    "val_acc": 0.9320665001869202,
+    "test_acc": 0.9323333501815796
+  },
+  {
+    "members": [
+      "mobilenet_v2",
+      "custom_cnn"
+    ],
+    "val_acc": 0.9282660484313965,
+    "test_acc": 0.9309999942779541
+  },
+  {
+    "members": [
+      "custom_cnn"
+    ],
+    "val_acc": 0.908313512802124,
+    "test_acc": 0.9026666879653931
+  }
+]
